@@ -520,10 +520,10 @@ class IO_MQTT:
         validate_feed_key(feed_key)
         if is_group:
             self._client.publish(f"{self._user}/g/{feed_key}", data)
-        if shared_user is not None:
+        elif shared_user is not None:
             self._client.publish(f"{shared_user}/f/{feed_key}", data)
-        if metadata is not None:
-            if isinstance(data, int or float):
+        elif metadata is not None:
+            if isinstance(data, (int, float)):
                 data = str(data)
             csv_string = data + "," + metadata
             self._client.publish(f"{self._user}/f/{feed_key}/csv", csv_string)
